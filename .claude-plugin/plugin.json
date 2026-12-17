@@ -9,14 +9,7 @@
   },
   "homepage": "https://easybim.app/plugin",
   "license": "LicenseRef-easyBIM-EULA",
-  "keywords": [
-    "revit",
-    "bim",
-    "aec",
-    "autodesk",
-    "mep",
-    "easybim"
-  ],
+  "keywords": ["revit", "bim", "aec", "autodesk", "mep", "easybim"],
   "icon": "./icon.png",
   "documentationUrl": "https://easybim.app/plugin",
   "supportUrl": "https://easybim.app/contato",
@@ -24,9 +17,7 @@
   "mcpServers": {
     "easybim-revit": {
       "command": "node",
-      "args": [
-        "${CLAUDE_PLUGIN_ROOT}/server/mcp-bridge.js"
-      ],
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/mcp-bridge.js"],
       "env": {
         "EASYBIM_MCP_PROFILE": "claude-plugin",
         "EASYBIM_MCP_ALLOW_CSHARP": "${user_config.allow_csharp}"
