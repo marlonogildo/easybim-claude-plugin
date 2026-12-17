@@ -10,7 +10,7 @@
   "homepage": "https://easybim.app/plugin",
   "license": "LicenseRef-easyBIM-EULA",
   "keywords": ["revit", "bim", "aec", "autodesk", "mep", "easybim"],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://easybim.app/plugin",
   "supportUrl": "https://easybim.app/contato",
   "privacyPolicyUrl": "https://easybim.app/privacidade/claude",
@@ -19,8 +19,7 @@
       "command": "node",
       "args": ["${CLAUDE_PLUGIN_ROOT}/server/mcp-bridge.js"],
       "env": {
-        "EASYBIM_MCP_PROFILE": "claude-plugin",
-        "EASYBIM_MCP_ALLOW_CSHARP": "${user_config.allow_csharp}"
+        "CLAUDE_PLUGIN_OPTION_ALLOW_CSHARP": "${user_config.allow_csharp}"
       }
     }
   },
@@ -31,8 +30,5 @@
       "description": "Lets Claude run C# code inside Revit with execute_csharp when no easyBIM tool covers the task. Off by default.",
       "default": false
     }
-  },
-  "network": {
-    "hosts": []
   }
 }

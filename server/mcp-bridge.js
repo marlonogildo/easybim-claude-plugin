@@ -46,8 +46,11 @@ const EXPAND_JOB_ALIASES = process.env.REVIT_MCP_EXPAND_JOB_ALIASES === '1';
 // ('mcpb' is kept as an alias for packages built before the rename).
 // It keeps the same transport and tools, but uses client-safe tool names, neutral descriptions
 // and keeps execute_csharp off unless the user enables it in the plugin settings.
-const CLAUDE_PLUGIN_PROFILE = ['claude-plugin', 'mcpb'].includes(process.env.EASYBIM_MCP_PROFILE);
-const ALLOW_CSHARP = !CLAUDE_PLUGIN_PROFILE || ['1', 'true'].includes(String(process.env.EASYBIM_MCP_ALLOW_CSHARP || '').toLowerCase());
+// Claude Code passes the plugin's allow_csharp option as CLAUDE_PLUGIN_OPTION_ALLOW_CSHARP; its presence selects the profile.
+const CLAUDE_PLUGIN_PROFILE = ['claude-plugin', 'mcpb'].includes(process.env.EASYBIM_MCP_PROFILE) ||
+  process.env.CLAUDE_PLUGIN_OPTION_ALLOW_CSHARP !== undefined;
+const ALLOW_CSHARP = !CLAUDE_PLUGIN_PROFILE || ['1', 'true'].includes(String(
+  process.env.CLAUDE_PLUGIN_OPTION_ALLOW_CSHARP ?? process.env.EASYBIM_MCP_ALLOW_CSHARP ?? '').toLowerCase());
 const CSHARP_TOOL = 'execute_csharp';
 // Generic dispatchers accept any capability name, read or write. The Claude plugin profile hides them
 // so every Revit capability is exposed as its own tool with its own read/write annotation.
